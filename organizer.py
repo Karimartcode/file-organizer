@@ -18,3 +18,11 @@ EXTENSION_MAP = {
     "code": [".py", ".c", ".java", ".js", ".html", ".css", ".cpp", ".h"],
     "archives": [".zip", ".tar", ".gz", ".rar", ".7z"],
 }
+
+
+def get_category(filename):
+    ext = os.path.splitext(filename)[1].lower()
+    for category, extensions in EXTENSION_MAP.items():
+        if ext in extensions:
+            return category
+    return "other"
