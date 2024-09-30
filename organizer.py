@@ -26,3 +26,10 @@ def get_category(filename):
         if ext in extensions:
             return category
     return "other"
+
+
+def create_folders(base_path, categories):
+    for cat in categories:
+        folder = os.path.join(base_path, cat)
+        if not os.path.exists(folder):
+            os.makedirs(folder)
