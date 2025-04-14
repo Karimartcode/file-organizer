@@ -1,4 +1,5 @@
 import os
+import shutil
 
 
 def scan_directory(path):
@@ -33,3 +34,16 @@ def create_folders(base_path, categories):
         folder = os.path.join(base_path, cat)
         if not os.path.exists(folder):
             os.makedirs(folder)
+
+
+def move_file(src, dest_dir):
+    filename = os.path.basename(src)
+    dest = os.path.join(dest_dir, filename)
+    if os.path.exists(dest):
+        name, ext = os.path.splitext(filename)
+        counter = 1
+        while os.path.exists(dest):
+            dest = os.path.join(dest_dir, f"{name}_{counter}{ext}")
+            counter += 1
+    shutil.move(src, dest)
+    return dest
