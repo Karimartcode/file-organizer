@@ -47,3 +47,24 @@ def move_file(src, dest_dir):
             counter += 1
     shutil.move(src, dest)
     return dest
+
+
+def organize(path, dry_run=False):
+    files = scan_directory(path)
+    categories = set()
+    moves = []
+    for f in files:
+        cat = get_category(f)
+        categories.add(cat)
+        dest_dir = os.path.join(path, cat)
+        moves.append((f, dest_dir, cat))
+    if not dry_run:
+        create_folders(path, categories)
+    results = []
+    for src, dest_dir, cat in moves:
+        if dry_run:
+            results.append(f"[DRY RUN] {os.path.basename(src)} -> {cat}/")
+        else:
+            dest = move_file(src, dest_dir)
+            results.append(f"{os.path.basename(src)} -> {cat}/")
+    return results
